@@ -25,12 +25,13 @@ class AudioBufferReader(BufferReader):
     def get_slice(self, s: slice) -> AudioSegment:
         """Slice starting from start_date and stopping at end_date. Trims first and last
         AudioSegment based on timestamps. Then joins all the AudioSegment objects.
+        An open end of the slice is that of the buffer.
 
         :param s: slice object
         :return: concatenated AudioSegment
         """
         with self._buffer.reader_lock() as reader:
-            if s.start:
+            if s.start is not None:
                 head: AudioSegment = reader[0]
                 if s.start < head.start_date:
                     raise OverlapsPastError(
@@ -38,9 +39,9 @@ class AudioBufferReader(BufferReader):
                     )
                 start = reader.key(reader.find_le(s.start))
             else:
-                start = None
+                start = reader.key(reader[0]) if len(reader) else None
 
-            if s.stop:
+            if s.stop is not None:
                 tail: AudioSegment = reader[-1]
                 if s.stop > tail.end_date:
                     raise OverlapsFutureError(
@@ -51,11 +52,11 @@ class AudioBufferReader(BufferReader):
                 else:
                     stop = reader.key(reader.find_le(s.stop))
             else:
-                stop = None
+                stop = reader.key(reader[-1]) if len(reader) else None
 
             items: list[AudioSegment] = reader.range(start, stop, s.step)
-        if s.start:
+        if s.start is not None:
             items[0] = items[0][s.start :]
-        if s.stop:
+        if s.stop is not None:
             items[-1] = items[-1][: s.stop]
         return AudioSegment.concatenate(items)
