@@ -1,5 +1,5 @@
 {
-  "collection_duration_seconds": 0.6904795169830322,
+  "collection_duration_seconds": 0.6282179355621338,
   "commit_message": "Test a date of 0 inside a segment",
   "commit_sha": "d371cdc72b624019662418d7862f48593bb7bba8",
   "metrics": {
@@ -41,6 +41,6 @@
   },
   "python_version": "3.10",
   "schema_version": "1.0",
-  "timestamp": "2026-12-24T06:07:44.115450Z",
+  "timestamp": "2026-12-24T06:07:45.565987Z",
   "workflow_status": {}
 }

@@ -1,6 +1,6 @@
 metric,value
 schema_version,1.0
-timestamp,2026-12-24T06:07:44.115450Z
+timestamp,2026-12-24T06:07:45.565987Z
 commit_sha,d371cdc72b624019662418d7862f48593bb7bba8
 commit_message,Test a date of 0 inside a segment
 python_version,3.10
@@ -31,4 +31,4 @@ metrics.coverage.branch_coverage,0.0
 metrics.coverage.statements_covered,0
 metrics.coverage.statements_total,0
 metrics.coverage.error,No coverage file found
-collection_duration_seconds,0.6904795169830322
+collection_duration_seconds,0.6282179355621338
