@@ -53,3 +53,9 @@ def test_a_date_of_zero_is_checked_as_any_other():
         _buffer(100)[0:]
     with pytest.raises(OverlapsFutureError):
         _buffer(-100)[:0]
+
+
+def test_a_date_of_zero_inside_a_segment_trims_it():
+    reader = _buffer(-4)
+    assert reader[0:].waveform == bytes(range(2, 20))
+    assert reader[:0].waveform == bytes(range(2))
